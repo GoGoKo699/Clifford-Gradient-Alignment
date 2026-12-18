@@ -1,0 +1,85 @@
+name: Hosted mathematics (validation only)
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/**'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CAPTURE_REVISION: 0062e4d4b92a4f36fb100bb6bda1c514dec2ea24
+    steps:
+      - name: Check out the validation helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: validator
+          persist-credentials: false
+      - name: Check out the exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: science-src
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the capture libraries and use the stock runner Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/math-browser"
+          export CHROME_BINARY="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$CHROME_BINARY"
+          "$CHROME_BINARY" --version
+          node - <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const core = path.dirname(require.resolve('playwright-core/package.json'));
+          const registry = require(path.join(core, 'lib/server/registry/index.js')).registry;
+          const shell = registry.findExecutable('chromium-headless-shell').executablePath();
+          fs.mkdirSync(path.dirname(shell), {recursive:true});
+          fs.symlinkSync(process.env.CHROME_BINARY, shell);
+          console.log('Using preinstalled Chrome for the Playwright headless launch:', shell);
+          JS
+      - name: Probe a representative hosted page
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/math-browser"
+          node validator/verification/hosted_math/probe_hosted_math.cjs \
+            --root "$GITHUB_WORKSPACE/science-src" \
+            --repository "$GITHUB_REPOSITORY" \
+            --revision "$CAPTURE_REVISION" --page science/algorithm.md \
+            --output "$RUNNER_TEMP/hosted-probe"
+      - name: Compare all hosted mathematical expressions
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/math-browser"
+          node validator/verification/hosted_math/capture_hosted_math.cjs \
+            --root "$GITHUB_WORKSPACE/science-src" \
+            --repository "$GITHUB_REPOSITORY" \
+            --revision "$CAPTURE_REVISION" \
+            --output "$RUNNER_TEMP/hosted-math"
+      - name: Retain the captures and comparison reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-math
+          if-no-files-found: warn
+          retention-days: 14
