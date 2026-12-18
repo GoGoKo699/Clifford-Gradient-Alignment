@@ -72,7 +72,7 @@ distinct signatures in its target set that sum to zero over
 $`\mathbb F_2`$ are
 
 ```math
-T_r=\{e_r,e_{r+1},e_r+e_{r+1}\},\qquad 1\le r<L.
+T_r=\{e_r,e_{r+1},e_r+e_{r+1}\},\qquad 1\le r\lt L.
 ```
 
 To see this, parity excludes a triple with one or three singleton
