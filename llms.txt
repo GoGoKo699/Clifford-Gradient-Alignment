@@ -1,0 +1,27 @@
+# Clifford Gradient Alignment
+
+> Exact combinatorial characterization of reference-preserving Clifford engineering of a fixed shallow variational circuit's initial gradient reward.
+
+## Start here
+- README.md: principal claims, resource scope and direct learning and reproduction routes.
+- science/README.md: connected theorem chain and interpretation.
+
+## Research
+- science/model.md: reference and tangent normalization, arbitrary Clifford phases, binary signatures, graph weights.
+- science/rounding.md: field-dominance condition; proof via zero-sum target triangles and linear forest packing; unrestricted optimum and constructive rounding.
+- science/complexity.md: fixed-block architecture transition, known graph-theoretic reductions, approximation barriers, scope.
+- science/algorithm.md: integral graph flow, cycle cutting, path decode, 19/20 total and 3/4 edge reward; weighted extension and runtime.
+- science/fermionic.md: general number-preserving two-body Hamiltonian, independent double excitations, exact global Hartree–Fock reference, fixed particle-number subspace.
+- references/RELATED_WORK.md: direct CHEM objective, related quantum initialization/training, inherited graph hardness, scientific limits.
+- references/references.bib: structured bibliographic metadata.
+
+## Learn
+- learning/README.md: Nielsen–Chuang educational anchor, notation, worked example and source-to-project bridge.
+- learning/MILESTONES.md: exactly 30 project-intrinsic milestones.
+
+## Reproduce
+- verification/README.md: commands, expected counts, evidence scope.
+- verification/verify_alignment.py: deterministic finite binary, phase, graph, flow and fermionic checks.
+
+## Critical distinctions
+The objective is squared initial first-derivative reward of a fixed ansatz, not its final optimized energy. Classical Clifford conjugation of a known Pauli list is not execution of a physical Clifford circuit. With ferromagnetic signs the hard qubit family has a known product ground state. Polynomial matching applies to the stated field-dominated model. The general fermionic realization uses arbitrary two-body integrals, not necessarily Coulomb-realizable molecular integrals.

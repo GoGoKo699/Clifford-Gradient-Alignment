@@ -26,7 +26,7 @@ Every such Clifford rounds to a qubit permutation without reducing its reward. T
 |---|---|
 | Singleton blocks | All field reward, polynomial time |
 | Two-site path blocks | Maximum matching, polynomial time |
-| Three-site path blocks | NP-complete decision problem, even on bipartite subcubic graphs |
+| Three-site and larger fixed path blocks | NP-complete decision problem; no PTAS unless P = NP, even on bipartite subcubic graphs |
 | One full path | NP-hard; no polynomial-time approximation scheme unless P = NP |
 
 For a full path on a bipartite subcubic graph, a polynomial-time capacity-two matching followed by one deletion per cycle returns a permutation with
@@ -57,7 +57,11 @@ The educational anchor is **Michael A. Nielsen and Isaac L. Chuang, *Quantum Com
 
 ## Reproduce the finite checks
 
-From the repository root, follow the [verification instructions](verification/README.md). The finite computations test the binary signature reduction and small-instance optimization and illustrate the proofs; they are not a substitute for the asymptotic complexity reductions.
+From the repository root, run:
+
+    python3 verification/verify_alignment.py
+
+See the [verification instructions](verification/README.md) for exact expected outputs and scope. The finite computations test the binary signature reduction and small-instance optimization and illustrate the proofs; they are not a substitute for the asymptotic complexity reductions.
 
 ## Scope
 
