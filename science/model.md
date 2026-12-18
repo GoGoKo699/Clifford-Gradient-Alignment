@@ -112,7 +112,7 @@ is
 
 ```math
 S_L=\{e_i:1\le i\le L\}
-\cup\{e_i+e_{i+1}:1\le i<L\}.
+\cup\{e_i+e_{i+1}:1\le i\lt L\}.
 ```
 
 Choose $`Q_{e_i}=Y_i`$ and

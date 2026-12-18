@@ -31,7 +31,7 @@ anticommutation relations. Define the double-excitation operators
 D_i=a_{0'}^\dagger a_{i'}^\dagger a_i a_0,
 \qquad
 D_{ij}=a_{i'}^\dagger a_{j'}^\dagger a_j a_i
-\quad(i<j).
+\quad(i\lt j).
 ```
 
 Both these operators and their adjoints conserve total particle number.
