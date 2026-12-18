@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365" role="img" aria-labelledby="title desc">
+  <title id="title">Rounding a capacity-two matching into a qubit ordering</title>
+  <desc id="desc">The selected graph has a four-cycle and a four-vertex path. Remove one edge from the cycle. Concatenate the two paths in the eight-site ansatz.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1000" height="365" rx="14" fill="#f8fafc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172554">
+    <text x="28" y="38" font-size="26" font-weight="700">From degree-two matching to a Clifford ordering</text>
+    <text x="28" y="68" font-size="17" fill="#475569">Example: a four-cycle and a four-vertex path on eight vertices.</text>
+    <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3">
+      <rect x="24" y="88" width="280" height="225" rx="12"/>
+      <rect x="359" y="88" width="280" height="225" rx="12"/>
+      <rect x="694" y="88" width="280" height="225" rx="12"/>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="42" y="114">1. Max flow</text>
+      <text x="377" y="114">2. Cut each cycle</text>
+      <text x="712" y="114">3. Order all sites</text>
+    </g>
+    <g stroke="#315879" stroke-width="4" stroke-linecap="round">
+      <path d="M81 158 H145 V222 H81 Z" fill="none"/>
+      <path d="M218 147 V185 V223 V261" fill="none"/>
+      <path d="M416 158 H480 V222 H416" fill="none"/>
+      <path d="M553 147 V185 V223 V261" fill="none"/>
+    </g>
+    <path d="M416 162 V218" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 6"/>
+    <g stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round"><path d="M405 180 L427 200 M427 180 L405 200"/></g>
+    <path d="M730 161 H790 H850 H910 M910 161 V241 M910 241 H850 H790 H730" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M730 161 H790 H850 H910 M910 241 H850 H790 H730" fill="none" stroke="#16796f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M910 180 V222" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/>
+    <text x="898" y="205" text-anchor="end" font-size="15" fill="#475569">join</text>
+    <g stroke="#fff" stroke-width="2.5">
+      <g fill="#2563a6">
+        <circle cx="81" cy="158" r="15"/><circle cx="145" cy="222" r="15"/>
+        <circle cx="218" cy="147" r="15"/><circle cx="218" cy="223" r="15"/>
+        <circle cx="416" cy="158" r="15"/><circle cx="480" cy="222" r="15"/>
+        <circle cx="553" cy="147" r="15"/><circle cx="553" cy="223" r="15"/>
+        <circle cx="730" cy="161" r="15"/><circle cx="850" cy="161" r="15"/>
+        <circle cx="910" cy="241" r="15"/><circle cx="790" cy="241" r="15"/>
+      </g>
+      <g fill="#a95e16">
+        <circle cx="145" cy="158" r="15"/><circle cx="81" cy="222" r="15"/>
+        <circle cx="218" cy="185" r="15"/><circle cx="218" cy="261" r="15"/>
+        <circle cx="480" cy="158" r="15"/><circle cx="416" cy="222" r="15"/>
+        <circle cx="553" cy="185" r="15"/><circle cx="553" cy="261" r="15"/>
+        <circle cx="790" cy="161" r="15"/><circle cx="910" cy="161" r="15"/>
+        <circle cx="850" cy="241" r="15"/><circle cx="730" cy="241" r="15"/>
+      </g>
+    </g>
+    <g font-size="13.5" fill="white" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="81" y="158">A</text><text x="145" y="158">B</text><text x="145" y="222">C</text><text x="81" y="222">D</text>
+      <text x="218" y="147">E</text><text x="218" y="185">F</text><text x="218" y="223">G</text><text x="218" y="261">H</text>
+      <text x="416" y="158">A</text><text x="480" y="158">B</text><text x="480" y="222">C</text><text x="416" y="222">D</text>
+      <text x="553" y="147">E</text><text x="553" y="185">F</text><text x="553" y="223">G</text><text x="553" y="261">H</text>
+      <text x="730" y="161">A</text><text x="790" y="161">B</text><text x="850" y="161">C</text><text x="910" y="161">D</text>
+      <text x="910" y="241">E</text><text x="850" y="241">F</text><text x="790" y="241">G</text><text x="730" y="241">H</text>
+    </g>
+    <g font-size="17" font-weight="600" fill="#334155">
+      <text x="42" y="294">7 selected edges</text>
+      <text x="377" y="294">6 forest edges</text>
+      <text x="712" y="294">6 guaranteed adjacencies</text>
+    </g>
+    <path d="M315 199 H345" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M650 199 H680" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <g font-size="16" fill="#334155">
+      <circle cx="37" cy="336" r="7" fill="#2563a6"/><text x="51" y="341">left part</text>
+      <circle cx="155" cy="336" r="7" fill="#a95e16"/><text x="169" y="341">right part</text>
+      <path d="M284 336 h26" stroke="#16796f" stroke-width="4" stroke-linecap="round"/><text x="322" y="341">retained graph edge in the ansatz path</text>
+      <path d="M670 336 h26" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/><text x="708" y="341">ansatz-only join</text>
+    </g>
+  </g>
+</svg>
